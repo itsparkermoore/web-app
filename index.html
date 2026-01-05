@@ -1,0 +1,163 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>ForgeQuote - Proposal Builder</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Fraunces:wght@500;700&family=Space+Grotesk:wght@400;500;600&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="styles.css" />
+  </head>
+  <body>
+    <div class="page">
+      <main class="workspace">
+        <section class="panel form-panel">
+          <div class="panel__actions">
+            <div>
+              <p class="panel__eyebrow">Quote / Proposal Builder</p>
+              <h2>Project Details</h2>
+            </div>
+            <div class="panel__buttons">
+              <button class="btn btn--primary" id="downloadPdf">
+                Download PDF
+              </button>
+              <button class="btn btn--ghost" id="resetAll">Reset</button>
+            </div>
+          </div>
+          <div class="grid">
+            <label class="field">
+              <span>Client Name</span>
+              <input type="text" id="clientName" placeholder="Acme Ventures" />
+            </label>
+            <label class="field">
+              <span>Client Email</span>
+              <input type="email" id="clientEmail" placeholder="hello@acme.co" />
+            </label>
+            <label class="field">
+              <span>Project Title</span>
+              <input type="text" id="projectTitle" placeholder="Brand Refresh" />
+            </label>
+            <label class="field">
+              <span>Proposal Date</span>
+              <input type="date" id="proposalDate" />
+            </label>
+          </div>
+
+          <label class="field field--full">
+            <span>Executive Summary</span>
+            <textarea
+              id="summary"
+              rows="4"
+              placeholder="Summarize goals, outcomes, and the main value delivered."
+            ></textarea>
+          </label>
+
+          <div class="section-header">
+            <h3>Line Items</h3>
+            <button class="btn btn--mini" id="addItem">Add Item</button>
+          </div>
+
+          <div class="items" id="itemsContainer"></div>
+
+          <div class="grid totals">
+            <label class="field">
+              <span>Tax (%)</span>
+              <input type="number" id="taxRate" value="8" min="0" step="0.1" />
+            </label>
+            <label class="field">
+              <span>Discount (%)</span>
+              <input type="number" id="discountRate" value="0" min="0" step="0.1" />
+            </label>
+            <label class="field">
+              <span>Deposit Due (%)</span>
+              <input type="number" id="depositRate" value="40" min="0" step="1" />
+            </label>
+          </div>
+
+          <label class="field field--full">
+            <span>Notes / Terms</span>
+            <textarea
+              id="terms"
+              rows="3"
+              placeholder="Payment terms, delivery timeline, or legal notes."
+            ></textarea>
+          </label>
+        </section>
+
+        <section class="panel preview-panel">
+          <div class="preview" id="preview">
+            <div class="preview__header">
+              <div>
+                <p class="preview__label">Proposal</p>
+                <h2 id="previewProject">Brand Refresh</h2>
+                <p class="preview__meta" id="previewDate">Prepared: --</p>
+              </div>
+              <div class="preview__brand">
+                <p class="preview__label">Prepared for</p>
+                <p class="preview__name" id="previewClient">Acme Ventures</p>
+                <p class="preview__meta" id="previewEmail">hello@acme.co</p>
+              </div>
+            </div>
+
+            <div class="preview__summary" id="previewSummary">
+              Summarize goals, outcomes, and the main value delivered.
+            </div>
+
+            <div class="preview__items">
+              <div class="preview__items-header">
+                <span>Deliverable</span>
+                <span>Qty</span>
+                <span>Rate</span>
+                <span>Total</span>
+              </div>
+              <div id="previewItems"></div>
+            </div>
+
+            <div class="preview__totals">
+              <div class="totals__row">
+                <span>Subtotal</span>
+                <strong id="previewSubtotal">$0.00</strong>
+              </div>
+              <div class="totals__row">
+                <span>Discount</span>
+                <strong id="previewDiscount">$0.00</strong>
+              </div>
+              <div class="totals__row">
+                <span>Tax</span>
+                <strong id="previewTax">$0.00</strong>
+              </div>
+              <div class="totals__row totals__row--highlight">
+                <span>Grand Total</span>
+                <strong id="previewTotal">$0.00</strong>
+              </div>
+              <div class="totals__row">
+                <span>Deposit Due</span>
+                <strong id="previewDeposit">$0.00</strong>
+              </div>
+            </div>
+
+            <div class="preview__terms">
+              <p class="preview__label">Notes & Terms</p>
+              <p id="previewTerms">Payment terms, delivery timeline, or legal notes.</p>
+            </div>
+          </div>
+        </section>
+      </main>
+
+      <footer class="footer">
+        <p>
+          Tip: make it yours by changing headings, colors, or adding your logo
+          before exporting.
+        </p>
+      </footer>
+    </div>
+
+    <script src="https://cdn.jsdelivr.net/npm/html2canvas@1.4.1/dist/html2canvas.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/jspdf@2.5.1/dist/jspdf.umd.min.js"></script>
+    <script src="app.js"></script>
+  </body>
+</html>
